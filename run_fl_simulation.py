@@ -13,7 +13,7 @@ standard approach for FL *research* (as opposed to genuinely distributed
 production deployments across real separate machines).
 
 Run (single command, single terminal, GPU used automatically if available):
-    python run_fl_simulation.py --rounds 20 --num_clients 5
+    python run_fl_simulation.py --rounds 20 --num_clients 5 --data_root data_prepared_fl_clean
 
 You do NOT need fl_server.py or fl_client.py running separately anymore
 (both deprecated - see their docstrings).
@@ -29,6 +29,27 @@ Run 2 (this file): noise=0.8, LR=0.01, batch=32, microbatch=4, LR decay,
                     full reasoning behind each corrected value. All
                     hyperparameters now imported from train_config.py
                     (single source of truth for Chapter 4).
+
+=============================================================================
+NORMALIZATION FIX (added after centralized-evaluation diagnosis):
+=============================================================================
+augmentation.py's build_dataset() outputs ImageNet mean/std-normalized
+images ([0,1] scale, then mean/std). The pretrained ResNet50 backbone's
+weights were originally trained with the Keras/Caffe-style convention
+(BGR channel order, per-channel mean subtraction, no [0,1] rescaling).
+The centralized evaluation (train_centralized.py) confirmed this mismatch
+caused a severe accuracy gap (~86% vs ~94% test accuracy; ~0.30 vs ~0.87
+external kappa) when most of the backbone is frozen during fine-tuning,
+since the frozen filters never see inputs in the scale/order they expect.
+
+To keep augmentation.py's output format usable by both the centralized
+script and this FL script without duplicating or changing that shared
+file, the conversion is applied here as an extra .map() step on top of
+build_dataset()'s normal output, converting mean/std-normalized images
+back to the Keras/Caffe-style convention before they reach the model.
+This mirrors the exact conversion validated in train_centralized.py's
+to_model_space() function (mode="keras"). augmentation.py itself is
+NOT modified, so train_centralized.py's own behavior is unaffected.
 """
 
 import argparse
@@ -62,6 +83,21 @@ from train_config import (
 CHECKPOINT_DIR = Path("checkpoints")
 NUM_CLASSES = len(CLASS_NAMES)
 
+# --- Normalization fix: convert augmentation.py's mean/std output to the
+# Keras/Caffe-style convention the pretrained ResNet50 weights expect. ---
+IM_MEAN = tf.constant([0.485, 0.456, 0.406])
+IM_STD = tf.constant([0.229, 0.224, 0.225])
+BGR_MEAN = tf.constant([103.939, 116.779, 123.68])
+
+
+def to_keras_norm(x, y):
+    """Undo augmentation.py's ImageNet mean/std normalization, then apply
+    the BGR-order, per-channel mean-subtraction convention the pretrained
+    Keras ResNet50 weights were originally trained with. Mirrors
+    train_centralized.py's to_model_space(mode="keras")."""
+    x255 = (x * IM_STD + IM_MEAN) * 255.0
+    return x255[..., ::-1] - BGR_MEAN, y
+
 
 def build_client_datasets(client_dir: Path, batch_size=LOCAL_BATCH_SIZE, val_split=0.15):
     paths, labels = [], []
@@ -81,8 +117,8 @@ def build_client_datasets(client_dir: Path, batch_size=LOCAL_BATCH_SIZE, val_spl
     val_paths, val_labels = paths[:n_val], labels[:n_val]
     train_paths, train_labels = paths[n_val:], labels[n_val:]
 
-    train_ds = build_dataset(train_paths, train_labels, batch_size=batch_size, training=True)
-    val_ds = build_dataset(val_paths, val_labels, batch_size=batch_size, training=False)
+    train_ds = build_dataset(train_paths, train_labels, batch_size=batch_size, training=True).map(to_keras_norm)
+    val_ds = build_dataset(val_paths, val_labels, batch_size=batch_size, training=False).map(to_keras_norm)
     return train_ds, val_ds, len(train_paths), len(val_paths), train_labels
 
 
@@ -133,8 +169,12 @@ class HybridNeuroClient(NumPyClient):
 
         epsilon, steps = compute_epsilon(
             num_examples=self.n_train, batch_size=LOCAL_BATCH_SIZE,
-            noise_multiplier=NOISE_MULTIPLIER, epochs=LOCAL_EPOCHS, delta=TARGET_DELTA,
+            noise_multiplier=NOISE_MULTIPLIER,
+            epochs=LOCAL_EPOCHS * effective_round,
+            delta=TARGET_DELTA,
         )
+
+        
         print(f"[Client {self.client_id}] round={effective_round} (session round={server_round}) "
               f"lr={decayed_lr:.5f} epsilon={epsilon:.4f} at delta={TARGET_DELTA} after {steps} steps, "
               f"final_loss={loss_history[-1]:.4f}")

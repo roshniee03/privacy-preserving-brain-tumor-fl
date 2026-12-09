@@ -1,0 +1,40 @@
+== ckpt_v2_nodp_b64/round_001.weights.h5 ==
+n=1441  accuracy=80.29%  macroF1=0.794  kappa=0.734
+== ckpt_v2_nodp_b64/round_002.weights.h5 ==
+n=1441  accuracy=88.20%  macroF1=0.880  kappa=0.840
+== ckpt_v2_nodp_b64/round_003.weights.h5 ==
+n=1441  accuracy=88.97%  macroF1=0.888  kappa=0.851
+== ckpt_v2_nodp_b64/round_004.weights.h5 ==
+n=1441  accuracy=90.91%  macroF1=0.909  kappa=0.877
+== ckpt_v2_nodp_b64/round_005.weights.h5 ==
+n=1441  accuracy=89.45%  macroF1=0.895  kappa=0.857
+== ckpt_v2_nodp_b64/round_006.weights.h5 ==
+n=1441  accuracy=92.23%  macroF1=0.923  kappa=0.895
+== ckpt_v2_nodp_b64/round_007.weights.h5 ==
+n=1441  accuracy=91.74%  macroF1=0.919  kappa=0.888
+== ckpt_v2_nodp_b64/round_008.weights.h5 ==
+n=1441  accuracy=92.44%  macroF1=0.925  kappa=0.898
+== ckpt_v2_nodp_b64/round_009.weights.h5 ==
+n=1441  accuracy=92.64%  macroF1=0.927  kappa=0.901
+== ckpt_v2_nodp_b64/round_010.weights.h5 ==
+n=1441  accuracy=93.48%  macroF1=0.936  kappa=0.912
+== ckpt_v2_nodp_b64/round_011.weights.h5 ==
+n=1441  accuracy=92.44%  macroF1=0.924  kappa=0.898
+== ckpt_v2_nodp_b64/round_012.weights.h5 ==
+n=1441  accuracy=93.41%  macroF1=0.935  kappa=0.911
+== ckpt_v2_nodp_b64/round_013.weights.h5 ==
+n=1441  accuracy=94.03%  macroF1=0.941  kappa=0.919
+== ckpt_v2_nodp_b64/round_014.weights.h5 ==
+n=1441  accuracy=93.89%  macroF1=0.940  kappa=0.917
+== ckpt_v2_nodp_b64/round_015.weights.h5 ==
+n=1441  accuracy=94.45%  macroF1=0.945  kappa=0.925
+== ckpt_v2_nodp_b64/round_016.weights.h5 ==
+n=1441  accuracy=93.89%  macroF1=0.939  kappa=0.917
+== ckpt_v2_nodp_b64/round_017.weights.h5 ==
+n=1441  accuracy=94.73%  macroF1=0.948  kappa=0.929
+== ckpt_v2_nodp_b64/round_018.weights.h5 ==
+n=1441  accuracy=93.82%  macroF1=0.939  kappa=0.917
+== ckpt_v2_nodp_b64/round_019.weights.h5 ==
+n=1441  accuracy=94.73%  macroF1=0.947  kappa=0.929
+== ckpt_v2_nodp_b64/round_020.weights.h5 ==
+n=1441  accuracy=94.31%  macroF1=0.943  kappa=0.923

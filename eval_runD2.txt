@@ -1,0 +1,4 @@
+== ckpt_runD2/round_001.weights.h5 ==
+n=1441  accuracy=83.14%  macroF1=0.821  kappa=0.772
+== ckpt_runD2/round_002.weights.h5 ==
+n=1441  accuracy=90.01%  macroF1=0.900  kappa=0.865

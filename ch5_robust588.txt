@@ -1,0 +1,8 @@
+clustered test 588 | in original test 393 | not in original test 195
+  of those not in original test: in original train 153, in original val 42
+resnet50       shared (clustered test AND original test)     n=  393 acc 89.82%
+resnet50       full original test                            n= 1441 acc 93.89%
+resnet50_cbam  shared (clustered test AND original test)     n=  393 acc 89.31%
+resnet50_cbam  full original test                            n= 1441 acc 93.27%
+hybridneuro    shared (clustered test AND original test)     n=  393 acc 95.67%
+hybridneuro    full original test                            n= 1441 acc 95.98%

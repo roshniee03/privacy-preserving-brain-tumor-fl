@@ -1,0 +1,5 @@
+Warm-up run (not counted)...
+test image 0: Grad-CAM 0.2s, Grad-CAM++ 0.5s, Score-CAM 0.2s, LIME 3.1s, SHAP 3.5s | TOTAL 7.5s
+test image 3: Grad-CAM 0.2s, Grad-CAM++ 0.5s, Score-CAM 0.3s, LIME 3.2s, SHAP 3.3s | TOTAL 7.5s
+test image 38: Grad-CAM 0.2s, Grad-CAM++ 0.5s, Score-CAM 0.2s, LIME 3.2s, SHAP 3.3s | TOTAL 7.3s
+Mean total over 3 images: 7.4s  (NFR2 target: 10 s)

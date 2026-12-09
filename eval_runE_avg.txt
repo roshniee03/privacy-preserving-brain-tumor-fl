@@ -1,0 +1,4 @@
+== ckpt_runE_avg/avg_r10_12.weights.h5 ==
+n=1441  accuracy=62.32%  macroF1=0.586  kappa=0.489
+== ckpt_runE_avg/avg_r8_12.weights.h5 ==
+n=1441  accuracy=63.22%  macroF1=0.599  kappa=0.501

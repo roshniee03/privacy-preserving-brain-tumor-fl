@@ -1,0 +1,21 @@
+Loading ckpt_v2pe_pe_mb1/round_012.weights.h5 ...
+
+n=1441  accuracy=51.08%  macroF1=0.452  kappa=0.323
+
+              precision    recall  f1-score   support
+
+      glioma      0.499     0.739     0.596       452
+  meningioma      0.368     0.039     0.070       360
+   pituitary      0.460     0.740     0.568       377
+     notumor      0.852     0.433     0.574       252
+
+    accuracy                          0.511      1441
+   macro avg      0.545     0.488     0.452      1441
+weighted avg      0.518     0.511     0.453      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[334   5 101  12]
+ [178  14 161   7]
+ [ 90   8 279   0]
+ [ 67  11  65 109]]

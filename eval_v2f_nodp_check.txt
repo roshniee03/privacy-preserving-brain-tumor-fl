@@ -1,0 +1,6 @@
+== ckpt_v2f_nodp_check/round_001.weights.h5 ==
+n=1441  accuracy=66.27%  macroF1=0.650  kappa=0.548
+== ckpt_v2f_nodp_check/round_002.weights.h5 ==
+n=1441  accuracy=72.94%  macroF1=0.726  kappa=0.637
+== ckpt_v2f_nodp_check/round_003.weights.h5 ==
+n=1441  accuracy=76.41%  macroF1=0.755  kappa=0.682

@@ -1,0 +1,4 @@
+== ckpt_runE_pilot/round_001.weights.h5 ==
+n=1441  accuracy=32.20%  macroF1=0.300  kappa=0.088
+== ckpt_runE_pilot/round_002.weights.h5 ==
+n=1441  accuracy=38.79%  macroF1=0.367  kappa=0.167

@@ -106,7 +106,7 @@ def build_hybridneuro(
         for layer in backbone.layers:
             if (layer.name.startswith("conv5_block1")
                     or layer.name.startswith("conv5_block2")
-                    or layer.name.startswith("conv5_block3")):
+                    or layer.name.startswith("conv5_block3")) and __import__("os").environ.get("DP_FREEZE_BACKBONE", "0") != "1":
                 layer.trainable = True
                 if isinstance(layer, tf.keras.layers.BatchNormalization):
                     layer.trainable = False

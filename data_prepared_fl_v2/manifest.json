@@ -1,0 +1,35 @@
+{
+ "source": "split_seed42 train AND clustered train, minus both test sets",
+ "clients": {
+  "0": {
+   "glioma": 422,
+   "meningioma": 336,
+   "pituitary": 326,
+   "notumor": 231
+  },
+  "1": {
+   "glioma": 422,
+   "meningioma": 336,
+   "pituitary": 325,
+   "notumor": 231
+  },
+  "2": {
+   "glioma": 422,
+   "meningioma": 335,
+   "pituitary": 325,
+   "notumor": 231
+  },
+  "3": {
+   "glioma": 422,
+   "meningioma": 335,
+   "pituitary": 325,
+   "notumor": 231
+  },
+  "4": {
+   "glioma": 422,
+   "meningioma": 335,
+   "pituitary": 325,
+   "notumor": 230
+  }
+ }
+}

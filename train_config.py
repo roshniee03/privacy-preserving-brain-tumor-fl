@@ -19,7 +19,7 @@ LOCAL_EPOCHS = 8            # E
 
 # --- DP-SGD (Sec 3.6.3, FR6) ---
 DP_L2_NORM_CLIP = 1.0       # C
-DP_NOISE_MULTIPLIER = 1.0   # sigma - "Run 3" (v3_tuned) config: after conv5_block1
+DP_NOISE_MULTIPLIER = 5.009   # sigma - "Run 3" (v3_tuned) config: after conv5_block1
                              # across all runs (Run 0, Run 1, Run 2), so noise was
                              # never the cause of Run 0's ~49.5% plateau. The actual
                              # cause was an LR/batch-size mismatch — see
@@ -35,12 +35,12 @@ TRANSFORMER_EMBED_DIM = 256
 DROPOUT_RATE = 0.5
 
 # --- Training ---
-BATCH_SIZE = 64                # Run 3 (v3_tuned): increased from 32 to improve
+BATCH_SIZE = 256                # Run 3 (v3_tuned): increased from 32 to improve
                                 # diverged (loss 2.1 -> 7.7) - see
                                 # run_fl_simulation.py's CHANGELOG
 LEARNING_RATE = 0.01           # Run 2 corrected value, paired with batch=32
                                 # per De et al. 2022 guidance
-MICROBATCH_SIZE = 8            # gradient-accumulation chunk size, so batch=64
+MICROBATCH_SIZE = 1            # gradient-accumulation chunk size, so batch=64
                                 # fits in GPU memory without shrinking the
                                 # effective batch size (see dp_sgd.py)
 LR_DECAY_PER_ROUND = 0.95      # multiplicative decay applied to LR each FL

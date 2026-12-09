@@ -1,0 +1,40 @@
+== backup_run1_sigma1.0/checkpoints/round_001.weights.h5 ==
+n=1441  accuracy=29.35%  macroF1=0.241  kappa=0.054
+== backup_run1_sigma1.0/checkpoints/round_002.weights.h5 ==
+n=1441  accuracy=34.56%  macroF1=0.317  kappa=0.134
+== backup_run1_sigma1.0/checkpoints/round_003.weights.h5 ==
+n=1441  accuracy=44.76%  macroF1=0.423  kappa=0.251
+== backup_run1_sigma1.0/checkpoints/round_004.weights.h5 ==
+n=1441  accuracy=39.42%  macroF1=0.343  kappa=0.192
+== backup_run1_sigma1.0/checkpoints/round_005.weights.h5 ==
+n=1441  accuracy=43.86%  macroF1=0.403  kappa=0.251
+== backup_run1_sigma1.0/checkpoints/round_006.weights.h5 ==
+n=1441  accuracy=46.29%  macroF1=0.404  kappa=0.271
+== backup_run1_sigma1.0/checkpoints/round_007.weights.h5 ==
+n=1441  accuracy=42.47%  macroF1=0.368  kappa=0.221
+== backup_run1_sigma1.0/checkpoints/round_008.weights.h5 ==
+n=1441  accuracy=45.32%  macroF1=0.436  kappa=0.272
+== backup_run1_sigma1.0/checkpoints/round_009.weights.h5 ==
+n=1441  accuracy=43.72%  macroF1=0.411  kappa=0.224
+== backup_run1_sigma1.0/checkpoints/round_010.weights.h5 ==
+n=1441  accuracy=40.11%  macroF1=0.326  kappa=0.181
+== backup_run1_sigma1.0/checkpoints/round_011.weights.h5 ==
+n=1441  accuracy=29.08%  macroF1=0.177  kappa=0.040
+== backup_run1_sigma1.0/checkpoints/round_012.weights.h5 ==
+n=1441  accuracy=28.59%  macroF1=0.188  kappa=0.026
+== backup_run1_sigma1.0/checkpoints/round_013.weights.h5 ==
+n=1441  accuracy=34.42%  macroF1=0.277  kappa=0.100
+== backup_run1_sigma1.0/checkpoints/round_014.weights.h5 ==
+n=1441  accuracy=34.91%  macroF1=0.287  kappa=0.105
+== backup_run1_sigma1.0/checkpoints/round_015.weights.h5 ==
+n=1441  accuracy=32.69%  macroF1=0.225  kappa=0.069
+== backup_run1_sigma1.0/checkpoints/round_016.weights.h5 ==
+n=1441  accuracy=31.51%  macroF1=0.271  kappa=0.072
+== backup_run1_sigma1.0/checkpoints/round_017.weights.h5 ==
+n=1441  accuracy=30.33%  macroF1=0.230  kappa=0.037
+== backup_run1_sigma1.0/checkpoints/round_018.weights.h5 ==
+n=1441  accuracy=32.06%  macroF1=0.217  kappa=0.037
+== backup_run1_sigma1.0/checkpoints/round_019.weights.h5 ==
+n=1441  accuracy=31.37%  macroF1=0.227  kappa=0.048
+== backup_run1_sigma1.0/checkpoints/round_020.weights.h5 ==
+n=1441  accuracy=30.74%  macroF1=0.212  kappa=0.050

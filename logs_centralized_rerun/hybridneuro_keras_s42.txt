@@ -1,0 +1,80 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796556646.383092   16643 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796556646.409409   16643 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796556647.099485   16643 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796556648.112143   16643 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 21452 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:01:00.0, compute capability: 8.9
+/home/user/thesis-project/venv/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+pool=9601 train=6720 val=1440 test=1441 external=506
+train class counts: {'glioma': 2110, 'meningioma': 1677, 'pituitary': 1756, 'notumor': 1177}
+class weights: None
+Epoch 1/25
+I0000 00:00:1796556655.574261   16809 service.cc:153] XLA service 0x7ac7f8084130 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1796556655.574398   16809 service.cc:161]   StreamExecutor [0]: NVIDIA GeForce RTX 4090, Compute Capability 8.9 (Driver: 13.3.0; Runtime: 12.9.0; Toolkit: 12.5.0; DNN: 9.24.0)
+I0000 00:00:1796556656.086342   16809 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796556657.158267   16809 cuda_dnn.cc:461] Loaded cuDNN version 92400
+I0000 00:00:1796556657.316655   16809 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_22018__.248
+I0000 00:00:1796556658.776735   16809 dot_search_space.cc:240] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs? Working around this by using the full hints set instead.
+I0000 00:00:1796556660.966841   16809 dot_search_space.cc:240] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs? Working around this by using the full hints set instead.
+I0000 00:00:1796556661.940142   16809 dot_search_space.cc:240] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs? Working around this by using the full hints set instead.
+I0000 00:00:1796556662.127360   16809 dot_search_space.cc:240] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs? Working around this by using the full hints set instead.
+I0000 00:00:1796556672.232622   16809 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+I0000 00:00:1796556679.189014   16809 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_26259__.29
+210/210 - 32s - 153ms/step - accuracy: 0.6478 - loss: 0.9061 - val_accuracy: 0.7451 - val_loss: 0.8125 - learning_rate: 1.0000e-04
+Epoch 2/25
+210/210 - 7s - 33ms/step - accuracy: 0.8037 - loss: 0.5348 - val_accuracy: 0.8215 - val_loss: 0.5027 - learning_rate: 1.0000e-04
+Epoch 3/25
+210/210 - 6s - 31ms/step - accuracy: 0.8388 - loss: 0.4545 - val_accuracy: 0.8111 - val_loss: 0.5092 - learning_rate: 1.0000e-04
+Epoch 4/25
+210/210 - 7s - 33ms/step - accuracy: 0.8685 - loss: 0.3759 - val_accuracy: 0.7514 - val_loss: 0.8202 - learning_rate: 1.0000e-04
+Epoch 5/25
+210/210 - 7s - 34ms/step - accuracy: 0.8957 - loss: 0.2977 - val_accuracy: 0.8958 - val_loss: 0.3437 - learning_rate: 5.0000e-05
+Epoch 6/25
+210/210 - 7s - 32ms/step - accuracy: 0.9040 - loss: 0.2674 - val_accuracy: 0.8910 - val_loss: 0.3541 - learning_rate: 5.0000e-05
+Epoch 7/25
+210/210 - 7s - 33ms/step - accuracy: 0.9095 - loss: 0.2482 - val_accuracy: 0.9132 - val_loss: 0.2562 - learning_rate: 5.0000e-05
+Epoch 8/25
+210/210 - 7s - 31ms/step - accuracy: 0.9126 - loss: 0.2478 - val_accuracy: 0.9014 - val_loss: 0.2434 - learning_rate: 5.0000e-05
+Epoch 9/25
+210/210 - 7s - 33ms/step - accuracy: 0.9135 - loss: 0.2385 - val_accuracy: 0.9306 - val_loss: 0.1941 - learning_rate: 5.0000e-05
+Epoch 10/25
+210/210 - 6s - 31ms/step - accuracy: 0.9208 - loss: 0.2207 - val_accuracy: 0.9278 - val_loss: 0.2360 - learning_rate: 5.0000e-05
+Epoch 11/25
+210/210 - 11s - 51ms/step - accuracy: 0.9263 - loss: 0.2043 - val_accuracy: 0.9312 - val_loss: 0.2095 - learning_rate: 5.0000e-05
+Epoch 12/25
+210/210 - 6s - 31ms/step - accuracy: 0.9283 - loss: 0.2020 - val_accuracy: 0.8396 - val_loss: 0.6059 - learning_rate: 5.0000e-05
+Epoch 13/25
+210/210 - 7s - 33ms/step - accuracy: 0.9329 - loss: 0.1916 - val_accuracy: 0.9347 - val_loss: 0.2308 - learning_rate: 5.0000e-05
+Epoch 14/25
+210/210 - 7s - 31ms/step - accuracy: 0.9277 - loss: 0.1939 - val_accuracy: 0.9278 - val_loss: 0.2394 - learning_rate: 5.0000e-05
+Epoch 15/25
+210/210 - 7s - 33ms/step - accuracy: 0.9335 - loss: 0.1855 - val_accuracy: 0.9368 - val_loss: 0.2021 - learning_rate: 5.0000e-05
+Epoch 16/25
+210/210 - 7s - 33ms/step - accuracy: 0.9368 - loss: 0.1762 - val_accuracy: 0.9472 - val_loss: 0.1580 - learning_rate: 5.0000e-05
+Epoch 17/25
+210/210 - 7s - 33ms/step - accuracy: 0.9405 - loss: 0.1611 - val_accuracy: 0.9486 - val_loss: 0.1602 - learning_rate: 5.0000e-05
+Epoch 18/25
+210/210 - 6s - 31ms/step - accuracy: 0.9390 - loss: 0.1707 - val_accuracy: 0.9361 - val_loss: 0.1901 - learning_rate: 5.0000e-05
+Epoch 19/25
+210/210 - 7s - 33ms/step - accuracy: 0.9461 - loss: 0.1503 - val_accuracy: 0.9563 - val_loss: 0.1385 - learning_rate: 5.0000e-05
+Epoch 20/25
+210/210 - 6s - 31ms/step - accuracy: 0.9458 - loss: 0.1472 - val_accuracy: 0.9431 - val_loss: 0.1730 - learning_rate: 5.0000e-05
+Epoch 21/25
+210/210 - 6s - 31ms/step - accuracy: 0.9473 - loss: 0.1446 - val_accuracy: 0.9278 - val_loss: 0.2579 - learning_rate: 5.0000e-05
+Epoch 22/25
+210/210 - 6s - 31ms/step - accuracy: 0.9503 - loss: 0.1302 - val_accuracy: 0.9535 - val_loss: 0.1672 - learning_rate: 2.5000e-05
+Epoch 23/25
+210/210 - 7s - 33ms/step - accuracy: 0.9616 - loss: 0.1131 - val_accuracy: 0.9625 - val_loss: 0.1319 - learning_rate: 2.5000e-05
+Epoch 24/25
+210/210 - 6s - 31ms/step - accuracy: 0.9560 - loss: 0.1200 - val_accuracy: 0.9396 - val_loss: 0.2022 - learning_rate: 2.5000e-05
+Epoch 25/25
+210/210 - 6s - 31ms/step - accuracy: 0.9592 - loss: 0.1082 - val_accuracy: 0.9229 - val_loss: 0.2967 - learning_rate: 2.5000e-05
+I0000 00:00:1796556850.443129   16809 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_76607__.22
+I0000 00:00:1796556856.923643   16807 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_79705__.22
+I0000 00:00:1796556857.829041   16807 dot_search_space.cc:240] All configs were filtered out because none of them sufficiently match the hints. Maybe the hints set does not contain a good representative set of valid configs? Working around this by using the full hints set instead.
+I0000 00:00:1796556861.902389   16811 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_79705__.22
+[TEST] acc=0.9604 macroF1=0.9614 balAcc=0.9614 kappa=0.9466 preds={'glioma': 448, 'meningioma': 344, 'pituitary': 398, 'notumor': 251}
+[EXTERNAL] acc=0.9704 macroF1=0.8626 balAcc=0.9210 kappa=0.8154 preds={'glioma': 456, 'meningioma': 38, 'pituitary': 4, 'notumor': 8}
+saved results_centralized/hybridneuro_keras.json

@@ -1,3 +1,6 @@
+import os as _os
+_CLIP = float(_os.environ.get('NONDP_CLIP', '5.0'))
+_SCALE = float(_os.environ.get('NONDP_SCALE', '0.3'))
 """
 dp_sgd.py
 
@@ -52,12 +55,19 @@ class DPSGDTrainer:
     """
 
     def __init__(self, model, l2_norm_clip=1.0, noise_multiplier=1.1,
-                 learning_rate=0.01, microbatch_size=1, class_weights=None):
+                 learning_rate=0.01, microbatch_size=1, class_weights=None,
+                 use_dp=None):
         self.model = model
         self.l2_norm_clip = l2_norm_clip
         self.noise_multiplier = noise_multiplier
         self.microbatch_size = microbatch_size
-        self.optimizer = tf.keras.optimizers.SGD(learning_rate=learning_rate)
+        if use_dp is None:
+            use_dp = _os.environ.get('USE_DP', '1') == '1'
+        self.use_dp = use_dp
+        if self.use_dp:
+            self.optimizer = tf.keras.optimizers.SGD(learning_rate=learning_rate)
+        else:
+            self.optimizer = tf.keras.optimizers.SGD(learning_rate=learning_rate, momentum=0.9)
         self._base_loss_fn = tf.keras.losses.SparseCategoricalCrossentropy()
 
         if class_weights is not None:
@@ -120,6 +130,22 @@ class DPSGDTrainer:
 
     @tf.function
     def train_step(self, x_batch, y_batch):
+        if not self.use_dp:
+            with tf.GradientTape() as tape:
+                preds = self.model(x_batch, training=True)
+                per_ex = tf.keras.losses.sparse_categorical_crossentropy(y_batch, preds)
+                if self.class_weights is not None:
+                    per_ex = per_ex * tf.gather(self.class_weights, tf.cast(y_batch, tf.int32))
+                loss = tf.reduce_mean(per_ex)
+            grads = tape.gradient(loss, self.model.trainable_variables)
+            grads = [tf.zeros_like(v) if g is None else g
+                     for g, v in zip(grads, self.model.trainable_variables)]
+            gnorm = tf.linalg.global_norm(grads)
+            ok = tf.math.is_finite(gnorm) & tf.math.is_finite(loss)
+            grads, _ = tf.clip_by_global_norm(grads, _CLIP)
+            grads = [tf.where(ok, g * _SCALE, tf.zeros_like(g)) for g in grads]
+            self.optimizer.apply_gradients(zip(grads, self.model.trainable_variables))
+            return loss
         batch_size = tf.shape(x_batch)[0]
         mb_size = self.microbatch_size
         num_microbatches = batch_size // mb_size
@@ -220,15 +246,10 @@ def compute_class_weights_from_labels(labels, num_classes):
     counts = np.array([max(np.sum(labels == c), 1) for c in range(num_classes)])
     total = len(labels)
     weights = total / (num_classes * counts)
-    # Meningioma (class index 1) is the most consistently under-recognised
-    # class across evaluation runs (recall 4.8% at round 20, 7.0% at round
-    # 30, despite inverse-frequency weighting alone), so it receives an
-    # additional manual multiplier on top of inverse-frequency weighting
-    # as part of the "v3_tuned" experimental configuration.
-    MENINGIOMA_CLASS_INDEX = 1
-    MENINGIOMA_BOOST = 2.0
-    if num_classes > MENINGIOMA_CLASS_INDEX:
-        weights[MENINGIOMA_CLASS_INDEX] *= MENINGIOMA_BOOST
+    # NOTE: a manual 2x meningioma boost was previously applied here, tuned
+    # against pre-normalization-fix runs. Disabled for now -- re-evaluate
+    # meningioma recall on the corrected pipeline before deciding whether
+    # it's still needed.
     return {c: float(w) for c, w in enumerate(weights)}
 
 

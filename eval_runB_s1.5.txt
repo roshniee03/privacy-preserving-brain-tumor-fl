@@ -1,0 +1,10 @@
+== ckpt_runB_s1.5/round_001.weights.h5 ==
+n=1441  accuracy=31.51%  macroF1=0.199  kappa=0.020
+== ckpt_runB_s1.5/round_002.weights.h5 ==
+n=1441  accuracy=31.30%  macroF1=0.136  kappa=0.002
+== ckpt_runB_s1.5/round_003.weights.h5 ==
+n=1441  accuracy=31.51%  macroF1=0.124  kappa=0.002
+== ckpt_runB_s1.5/round_004.weights.h5 ==
+n=1441  accuracy=28.17%  macroF1=0.176  kappa=-0.014
+== ckpt_runB_s1.5/round_005.weights.h5 ==
+n=1441  accuracy=29.63%  macroF1=0.171  kappa=-0.008

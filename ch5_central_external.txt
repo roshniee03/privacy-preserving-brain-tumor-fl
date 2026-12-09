@@ -1,0 +1,14 @@
+resnet50       seed  1: test 95.77% (n=1441)  SARTAJ acc 96.84%  balAcc 98.24%  macroF1 0.908
+resnet50       seed  2: test 92.71% (n=1441)  SARTAJ acc 93.28%  balAcc 97.28%  macroF1 0.759
+resnet50       seed 42: test 93.89% (n=1441)  SARTAJ acc 95.85%  balAcc 97.97%  macroF1 0.835
+resnet50_cbam  seed  1: test 95.56% (n=1441)  SARTAJ acc 97.83%  balAcc 88.79%  macroF1 0.877
+resnet50_cbam  seed  2: test 93.75% (n=1441)  SARTAJ acc 96.05%  balAcc 98.03%  macroF1 0.830
+resnet50_cbam  seed 42: test 93.27% (n=1441)  SARTAJ acc 94.07%  balAcc 97.49%  macroF1 0.806
+hybridneuro    seed  1: test 95.56% (n=1441)  SARTAJ acc 96.84%  balAcc 97.33%  macroF1 0.869
+hybridneuro    seed  2: test 93.89% (n=1441)  SARTAJ acc 94.66%  balAcc 98.56%  macroF1 0.845
+hybridneuro    seed 42: test 96.04% (n=1441)  SARTAJ acc 96.84%  balAcc 92.04%  macroF1 0.859
+
+Mean +- sd over the seeds that ran (sample sd):
+resnet50       test 94.12+-1.54  SARTAJ acc 95.32+-1.84  balAcc 97.83+-0.50  macroF1 0.834
+resnet50_cbam  test 94.19+-1.21  SARTAJ acc 95.98+-1.88  balAcc 94.77+-5.18  macroF1 0.838
+hybridneuro    test 95.17+-1.13  SARTAJ acc 96.11+-1.26  balAcc 95.98+-3.46  macroF1 0.858

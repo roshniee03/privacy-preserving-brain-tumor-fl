@@ -99,7 +99,7 @@ def score_cam(model, img_array, class_idx, last_conv_layer_name="conv5_block3_ou
             act_map = (act_map - act_map.min()) / (act_map.max() - act_map.min())
         else:
             act_map = np.zeros_like(act_map)
-        masked_inputs.append(img_array[0].numpy() * act_map[..., np.newaxis])
+        masked_inputs.append(img_array[0] * act_map[..., np.newaxis])
 
     masked_batch = np.stack(masked_inputs, axis=0)
     scores = model.predict(masked_batch, verbose=0)[:, class_idx]  # softmax scores
@@ -125,10 +125,9 @@ def lime_explain(model, img_denormalized_uint8, class_idx, num_samples=500):
     def predict_fn(images):
         # images arrive as raw [0,255] float arrays from LIME's perturbation;
         # apply the same preprocessing the model expects.
-        batch = images.astype(np.float32) / 255.0
-        mean = np.array([0.485, 0.456, 0.406])
-        std = np.array([0.229, 0.224, 0.225])
-        batch = (batch - mean) / std
+        bgr_mean = np.array([103.939, 116.779, 123.68])
+        batch = images.astype(np.float32)
+        batch = batch[..., ::-1] - bgr_mean   # Keras/Caffe-style, matches training
         return model.predict(batch, verbose=0)
 
     explanation = explainer.explain_instance(
@@ -151,7 +150,7 @@ def shap_explain(model, img_array, background_batch, class_idx):
     masker = shap.maskers.Image("blur(32,32)", img_array[0].shape)
     explainer = shap.Explainer(model, masker, output_names=CLASS_NAMES)
     shap_values = explainer(img_array, max_evals=500, batch_size=32,
-                             outputs=shap.Explanation.argsort.flip[:1])
+                             outputs=[class_idx])
     return shap_values
 
 

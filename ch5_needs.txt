@@ -1,0 +1,352 @@
+##### GPU and processes
+memory.used [MiB], memory.total [MiB]
+564 MiB, 24564 MiB
+##### per-image run (pe_mb1): tail and rounds
+    model.load_weights('checkpoints/latest.weights.h5')
+
+=== Backed up final model to: /mnt/e/result_v2pe_pe_mb1/model_20261207_172829_rounds12_corrected.weights.h5 ===
+=== Mon Dec  7 17:32:34 +06 2026 END pe_mb1
+total 1292148
+-rw-r--r-- 1 user user 101778056 07 Dec 05:27 PM latest.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 04:47 PM round_001.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 04:50 PM round_002.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 04:54 PM round_003.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 04:58 PM round_004.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:01 PM round_005.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:05 PM round_006.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:08 PM round_007.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:12 PM round_008.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:16 PM round_009.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:20 PM round_010.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:24 PM round_011.weights.h5
+-rw-r--r-- 1 user user 101778056 07 Dec 05:27 PM round_012.weights.h5
+--- test split per round
+1:== ckpt_v2pe_pe_mb1/round_001.weights.h5 ==
+2:n=1441  accuracy=20.89%  macroF1=0.132  kappa=0.035
+3:== ckpt_v2pe_pe_mb1/round_002.weights.h5 ==
+4:n=1441  accuracy=40.46%  macroF1=0.374  kappa=0.222
+5:== ckpt_v2pe_pe_mb1/round_003.weights.h5 ==
+6:n=1441  accuracy=45.39%  macroF1=0.429  kappa=0.256
+7:== ckpt_v2pe_pe_mb1/round_004.weights.h5 ==
+8:n=1441  accuracy=46.15%  macroF1=0.422  kappa=0.258
+9:== ckpt_v2pe_pe_mb1/round_005.weights.h5 ==
+10:n=1441  accuracy=46.36%  macroF1=0.416  kappa=0.257
+11:== ckpt_v2pe_pe_mb1/round_006.weights.h5 ==
+12:n=1441  accuracy=46.22%  macroF1=0.409  kappa=0.252
+13:== ckpt_v2pe_pe_mb1/round_007.weights.h5 ==
+14:n=1441  accuracy=47.05%  macroF1=0.417  kappa=0.265
+15:== ckpt_v2pe_pe_mb1/round_008.weights.h5 ==
+16:n=1441  accuracy=47.88%  macroF1=0.426  kappa=0.277
+17:== ckpt_v2pe_pe_mb1/round_009.weights.h5 ==
+18:n=1441  accuracy=48.37%  macroF1=0.425  kappa=0.283
+19:== ckpt_v2pe_pe_mb1/round_010.weights.h5 ==
+20:n=1441  accuracy=49.48%  macroF1=0.437  kappa=0.299
+21:== ckpt_v2pe_pe_mb1/round_011.weights.h5 ==
+22:n=1441  accuracy=51.01%  macroF1=0.456  kappa=0.322
+23:== ckpt_v2pe_pe_mb1/round_012.weights.h5 ==
+24:n=1441  accuracy=51.21%  macroF1=0.454  kappa=0.325
+--- external
+External images: 506
+Class counts: {'glioma': 469, 'meningioma': 26, 'pituitary': 4, 'notumor': 7}
+
+===== ckpt_v2pe_pe_mb1/round_012.weights.h5 =====
+n=506  accuracy=68.77%  balAcc=40.66%  macroF1=0.254  kappa=0.060
+              precision    recall  f1-score   support
+
+      glioma      0.948     0.733     0.827       469
+  meningioma      0.000     0.000     0.000        26
+   pituitary      0.023     0.750     0.045         4
+     notumor      0.143     0.143     0.143         7
+
+    accuracy                          0.688       506
+   macro avg      0.278     0.407     0.254       506
+weighted avg      0.881     0.688     0.769       506
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[344   6 113   6]
+ [ 17   0   9   0]
+ [  1   0   3   0]
+ [  1   1   4   1]]
+##### frozen run per round
+1:== ckpt_v2f_dp_eps4.5/round_001.weights.h5 ==
+2:n=1441  accuracy=27.97%  macroF1=0.273  kappa=0.002
+3:== ckpt_v2f_dp_eps4.5/round_002.weights.h5 ==
+4:n=1441  accuracy=28.87%  macroF1=0.296  kappa=0.021
+5:== ckpt_v2f_dp_eps4.5/round_003.weights.h5 ==
+6:n=1441  accuracy=29.56%  macroF1=0.311  kappa=0.039
+7:== ckpt_v2f_dp_eps4.5/round_004.weights.h5 ==
+8:n=1441  accuracy=29.56%  macroF1=0.286  kappa=0.039
+9:== ckpt_v2f_dp_eps4.5/round_005.weights.h5 ==
+10:n=1441  accuracy=26.72%  macroF1=0.194  kappa=0.005
+11:== ckpt_v2f_dp_eps4.5/round_006.weights.h5 ==
+12:n=1441  accuracy=29.22%  macroF1=0.254  kappa=0.046
+13:== ckpt_v2f_dp_eps4.5/round_007.weights.h5 ==
+14:n=1441  accuracy=30.81%  macroF1=0.202  kappa=0.015
+15:== ckpt_v2f_dp_eps4.5/round_008.weights.h5 ==
+16:n=1441  accuracy=29.42%  macroF1=0.240  kappa=0.018
+17:== ckpt_v2f_dp_eps4.5/round_009.weights.h5 ==
+18:n=1441  accuracy=27.20%  macroF1=0.202  kappa=0.017
+19:== ckpt_v2f_dp_eps4.5/round_010.weights.h5 ==
+20:n=1441  accuracy=26.30%  macroF1=0.185  kappa=0.013
+21:== ckpt_v2f_dp_eps4.5/round_011.weights.h5 ==
+22:n=1441  accuracy=31.51%  macroF1=0.190  kappa=0.013
+23:== ckpt_v2f_dp_eps4.5/round_012.weights.h5 ==
+24:n=1441  accuracy=26.16%  macroF1=0.186  kappa=0.010
+--- frozen external
+External images: 506
+Class counts: {'glioma': 469, 'meningioma': 26, 'pituitary': 4, 'notumor': 7}
+
+===== ckpt_v2f_dp_eps4.5/round_012.weights.h5 =====
+n=506  accuracy=87.94%  balAcc=25.54%  macroF1=0.264  kappa=0.036
+              precision    recall  f1-score   support
+
+      glioma      0.929     0.945     0.937       469
+  meningioma      0.250     0.077     0.118        26
+   pituitary      0.000     0.000     0.000         4
+     notumor      0.000     0.000     0.000         7
+
+##### pilot logs (for Run 3)
+-rw-r--r-- 1 user user 5716071 07 Dec fl_v2pe_pe_mb1.log
+-rw-r--r-- 1 user user  133791 07 Dec fl_v2f_nodp_check.log
+-rw-r--r-- 1 user user 5693254 07 Dec fl_v2f_dp_eps4.5.log
+-rw-r--r-- 1 user user  178848 07 Dec fl_v2_nodp_b64.log
+-rw-r--r-- 1 user user 8563702 07 Dec fl_v2_dp_eps8.log
+-rw-r--r-- 1 user user  529110 07 Dec fl_v2_dp_eps4.5.log
+-rw-r--r-- 1 user user 5714684 06 Dec fl_v2_nodp.log
+-rw-r--r-- 1 user user   57537 26 Nov runE_continue2.log
+-rw-r--r-- 1 user user   30625 26 Nov runF_frozen_pilot.log
+-rw-r--r-- 1 user user   83124 26 Nov runE_continue.log
+-rw-r--r-- 1 user user   36901 25 Nov runE_pilot.log
+-rw-r--r-- 1 user user   75252 25 Nov runD_nodp_continue.log
+-rw-r--r-- 1 user user   27296 24 Nov runD2_test.log
+-rw-r--r-- 1 user user   42527 24 Nov runD_test.log
+-rw-r--r-- 1 user user  248296 23 Nov run_all.log
+-rw-r--r-- 1 user user   98036 23 Nov runC_s2.0.log
+-rw-r--r-- 1 user user   62798 23 Nov runB_s1.5.log
+-rw-r--r-- 1 user user   87105 23 Nov runA2_noDP.log
+-rw-r--r-- 1 user user   98350 22 Nov runA_noDP.log
+-rw-r--r-- 1 user user  360659 07 Oct fl_full_run.log
+-rw-r--r-- 1 user user   45379 07 Oct pilot_fixed2.log
+-rw-r--r-- 1 user user   46208 04 Oct pilot_fixed.log
+checkpoints_2round_test
+checkpoints_before_v2pe_1796640126
+checkpoints_diverged_lr05
+checkpoints_old_run
+checkpoints_old_sigma1.0
+checkpoints_run1_diverged
+checkpoints_v2_backup
+ckpt_runA_noDP
+ckpt_runB_s1.5
+ckpt_runC_s2.0
+ckpt_runD2
+ckpt_runD_failed_nan
+ckpt_runD_nodp_10
+ckpt_runE_12rounds
+ckpt_runE_8rounds
+ckpt_runE_avg
+ckpt_runE_pilot
+ckpt_runF_frozen_pilot
+ckpt_v2_dp_eps4.5
+ckpt_v2_dp_eps4.5_avg
+ckpt_v2_dp_eps8
+ckpt_v2_dp_eps8_avg
+ckpt_v2_nodp
+ckpt_v2_nodp_b64
+ckpt_v2f_dp_eps4.5
+ckpt_v2f_nodp_check
+ckpt_v2pe_pe_mb1
+##### eval_fl_on_balanced_test.py
+"""Evaluate FL+DP checkpoints on the SAME balanced held-out test split used for
+the centralized Chapter 4 results (results_centralized/split_seed42.json),
+reusing make_ds's validated "keras"-mode normalization (no dropped samples)."""
+import argparse, csv, json
+import numpy as np
+
+from model import build_hybridneuro, CLASS_NAMES
+from train_centralized import RESULTS, make_ds, compute_metrics
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--checkpoint", required=True)
+    ap.add_argument("--batch_size", type=int, default=64)
+    args = ap.parse_args()
+
+    pool = list(csv.DictReader(open(RESULTS / "pool_unique.csv")))
+    label_of = {r["path"]: r["label"] for r in pool}
+    sp = json.load(open(RESULTS / "split_seed42.json"))
+    te_paths = np.array(sp["test"])
+    te_labels = np.array([CLASS_NAMES.index(label_of[p]) for p in te_paths])
+
+    ds = make_ds(te_paths, te_labels, args.batch_size, False, "keras", 0)
+
+    model = build_hybridneuro()
+    print(f"Loading {args.checkpoint} ...")
+    model.load_weights(args.checkpoint)
+
+    probs = model.predict(ds, verbose=0)
+    yp = probs.argmax(axis=1)
+    met = compute_metrics(te_labels, yp)
+    print(f"\nn={met['n']}  accuracy={met['accuracy']*100:.2f}%  "
+          f"macroF1={met['macro_f1']:.3f}  kappa={met['kappa']:.3f}")
+
+    from sklearn.metrics import classification_report, confusion_matrix
+    print("\n" + classification_report(te_labels, yp, target_names=CLASS_NAMES, digits=3))
+    print("Confusion matrix (rows=true, cols=pred):")
+    print(CLASS_NAMES)
+    print(confusion_matrix(te_labels, yp))
+
+if __name__ == "__main__":
+    main()
+##### eval_seed42_weights.py
+"""Re-evaluate the saved seed-42 centralised weights on the held-out test split."""
+import csv, json
+import numpy as np
+from train_centralized import BUILDERS, CLASS_NAMES, RESULTS, make_ds, compute_metrics
+
+print("BUILDERS keys:", list(BUILDERS))
+pool = list(csv.DictReader(open(RESULTS / "pool_unique.csv")))
+label_of = {r["path"]: r["label"] for r in pool}
+te = np.array(json.load(open(RESULTS / "split_seed42.json"))["test"])
+y = np.array([CLASS_NAMES.index(label_of[p]) for p in te])
+ds = make_ds(te, y, 64, False, "keras", 0)
+
+for name in ["resnet50", "resnet50_cbam", "hybridneuro"]:
+    try:
+        model = BUILDERS[name]()
+        model.load_weights(str(RESULTS / f"{name}_keras.weights.h5"))
+        yp = model.predict(ds, verbose=0).argmax(axis=1)
+        m = compute_metrics(y, yp)
+        print(f"{name:15s} seed42 weights -> test acc {m['accuracy']*100:.2f}%  n={m['n']}")
+    except Exception as e:
+        print(f"{name:15s} ERROR: {type(e).__name__}: {e}")
+##### split file layout
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'split_seed42.json'
+glioma
+meningioma
+notumor
+pituitary
+##### XAI build scripts
+from model import build_hybridneuro
+"""Rebuilds each case as a true 5-method panel (adds SHAP, which was saved
+separately as .npy to isolate it from the other four during debugging), and
+produces one combined grid: confused cases (top rows) vs correct cases
+(bottom rows), all 5 methods, for direct visual comparison in Chapter 5."""
+import csv, json
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+from train_centralized import BUILDERS, CLASS_NAMES, RESULTS, make_ds
+import xai as X
+
+OUT_DIR = Path("xai_outputs_fl")
+BGR_MEAN = np.array([103.939, 116.779, 123.68], dtype=np.float32)
+
+def load_and_preprocess(path, size=224):
+    from PIL import Image
+    img = Image.open(path).convert("RGB").resize((size, size), Image.BILINEAR)
+    rgb_uint8 = np.array(img, dtype=np.uint8)
+    x = rgb_uint8.astype(np.float32)
+    x_bgr = x[..., ::-1] - BGR_MEAN
+    return np.expand_dims(x_bgr, axis=0), rgb_uint8
+
+model = build_hybridneuro()
+model.load_weights(str(__import__("pathlib").Path("ckpt_runD_nodp_10/round_009.weights.h5")))
+print("Model loaded.")
+
+pool = list(csv.DictReader(open(RESULTS / "pool_unique.csv")))
+label_of = {r["path"]: r["label"] for r in pool}
+sp = json.load(open(RESULTS / "split_seed42.json"))
+te_paths = np.array(sp["test"])
+te_labels = np.array([CLASS_NAMES.index(label_of[p]) for p in te_paths])
+
+ds = make_ds(te_paths, te_labels, 64, False, "keras", 0)
+probs_all = model.predict(ds, verbose=0)
+preds_all = probs_all.argmax(axis=1)
+
+meningioma_idx = CLASS_NAMES.index("meningioma")
+pituitary_idx = CLASS_NAMES.index("pituitary")
+confused = np.where((te_labels == meningioma_idx) & (preds_all == pituitary_idx))[0]
+correct = np.where((te_labels == meningioma_idx) & (preds_all == meningioma_idx))[0]
+sample_idx = [38, 532, 1055, 0, 3]
+
+grid_rows = []
+method_names = ["Original", "Grad-CAM", "Grad-CAM++", "Score-CAM", "LIME", "SHAP"]
+
+for i in sample_idx:
+    path = te_paths[i]
+    true_idx = te_labels[i]
+    stem = Path(path).stem
+    npy_path = OUT_DIR / f"{stem}_shap_values.npy"
+
+    x, rgb = load_and_preprocess(path)
+    probs = model.predict(x, verbose=0)[0]
+    pred_idx = int(probs.argmax())
+    conf = float(probs[pred_idx])
+
+    hm_gc = X.grad_cam(model, x, pred_idx)
+    hm_gcpp = X.grad_cam_plusplus(model, x, pred_idx)
+-----
+"""Rebuilds each case as a true 5-method panel (adds SHAP, which was saved
+separately as .npy to isolate it from the other four during debugging), and
+produces one combined grid: confused cases (top rows) vs correct cases
+(bottom rows), all 5 methods, for direct visual comparison in Chapter 5."""
+import csv, json
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+from train_centralized import BUILDERS, CLASS_NAMES, RESULTS, make_ds
+import xai as X
+
+OUT_DIR = Path("xai_outputs")
+BGR_MEAN = np.array([103.939, 116.779, 123.68], dtype=np.float32)
+
+def load_and_preprocess(path, size=224):
+    from PIL import Image
+    img = Image.open(path).convert("RGB").resize((size, size), Image.BILINEAR)
+    rgb_uint8 = np.array(img, dtype=np.uint8)
+    x = rgb_uint8.astype(np.float32)
+    x_bgr = x[..., ::-1] - BGR_MEAN
+    return np.expand_dims(x_bgr, axis=0), rgb_uint8
+
+model = BUILDERS["resnet50_cbam"]()
+model.load_weights(str(RESULTS / "resnet50_cbam_keras.weights.h5"))
+print("Model loaded.")
+
+pool = list(csv.DictReader(open(RESULTS / "pool_unique.csv")))
+label_of = {r["path"]: r["label"] for r in pool}
+sp = json.load(open(RESULTS / "split_seed42.json"))
+te_paths = np.array(sp["test"])
+te_labels = np.array([CLASS_NAMES.index(label_of[p]) for p in te_paths])
+
+ds = make_ds(te_paths, te_labels, 64, False, "keras", 0)
+probs_all = model.predict(ds, verbose=0)
+preds_all = probs_all.argmax(axis=1)
+
+meningioma_idx = CLASS_NAMES.index("meningioma")
+pituitary_idx = CLASS_NAMES.index("pituitary")
+confused = np.where((te_labels == meningioma_idx) & (preds_all == pituitary_idx))[0]
+correct = np.where((te_labels == meningioma_idx) & (preds_all == meningioma_idx))[0]
+sample_idx = [confused[0], confused[11], confused[20]] + list(correct[:2])
+
+grid_rows = []
+method_names = ["Original", "Grad-CAM", "Grad-CAM++", "Score-CAM", "LIME", "SHAP"]
+
+for i in sample_idx:
+    path = te_paths[i]
+    true_idx = te_labels[i]
+    stem = Path(path).stem
+    npy_path = OUT_DIR / f"{stem}_shap_values.npy"
+
+    x, rgb = load_and_preprocess(path)
+    probs = model.predict(x, verbose=0)[0]
+    pred_idx = int(probs.argmax())
+    conf = float(probs[pred_idx])
+
+    hm_gc = X.grad_cam(model, x, pred_idx)
+    hm_gcpp = X.grad_cam_plusplus(model, x, pred_idx)
+    hm_sc = X.score_cam(model, x, pred_idx, max_channels=64)

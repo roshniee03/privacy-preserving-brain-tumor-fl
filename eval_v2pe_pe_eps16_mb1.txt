@@ -1,0 +1,24 @@
+== ckpt_v2pe_pe_eps16_mb1/round_001.weights.h5 ==
+n=1441  accuracy=28.11%  macroF1=0.202  kappa=0.030
+== ckpt_v2pe_pe_eps16_mb1/round_002.weights.h5 ==
+n=1441  accuracy=28.38%  macroF1=0.208  kappa=0.033
+== ckpt_v2pe_pe_eps16_mb1/round_003.weights.h5 ==
+n=1441  accuracy=29.29%  macroF1=0.218  kappa=0.043
+== ckpt_v2pe_pe_eps16_mb1/round_004.weights.h5 ==
+n=1441  accuracy=29.84%  macroF1=0.221  kappa=0.051
+== ckpt_v2pe_pe_eps16_mb1/round_005.weights.h5 ==
+n=1441  accuracy=31.16%  macroF1=0.229  kappa=0.069
+== ckpt_v2pe_pe_eps16_mb1/round_006.weights.h5 ==
+n=1441  accuracy=31.78%  macroF1=0.237  kappa=0.076
+== ckpt_v2pe_pe_eps16_mb1/round_007.weights.h5 ==
+n=1441  accuracy=32.89%  macroF1=0.235  kappa=0.093
+== ckpt_v2pe_pe_eps16_mb1/round_008.weights.h5 ==
+n=1441  accuracy=31.16%  macroF1=0.217  kappa=0.067
+== ckpt_v2pe_pe_eps16_mb1/round_009.weights.h5 ==
+n=1441  accuracy=32.27%  macroF1=0.224  kappa=0.083
+== ckpt_v2pe_pe_eps16_mb1/round_010.weights.h5 ==
+n=1441  accuracy=32.76%  macroF1=0.231  kappa=0.090
+== ckpt_v2pe_pe_eps16_mb1/round_011.weights.h5 ==
+n=1441  accuracy=32.48%  macroF1=0.231  kappa=0.085
+== ckpt_v2pe_pe_eps16_mb1/round_012.weights.h5 ==
+n=1441  accuracy=32.20%  macroF1=0.223  kappa=0.082

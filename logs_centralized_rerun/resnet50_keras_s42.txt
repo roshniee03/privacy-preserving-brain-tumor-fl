@@ -1,0 +1,55 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796556372.034899    7761 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796556372.382806    7761 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796556373.793112    7761 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796556376.237341    7761 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 21452 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:01:00.0, compute capability: 8.9
+/home/user/thesis-project/venv/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+pool=9601 train=6720 val=1440 test=1441 external=506
+train class counts: {'glioma': 2110, 'meningioma': 1677, 'pituitary': 1756, 'notumor': 1177}
+class weights: None
+Epoch 1/25
+I0000 00:00:1796556381.379329    7928 service.cc:153] XLA service 0x71448406d0d0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+I0000 00:00:1796556381.379421    7928 service.cc:161]   StreamExecutor [0]: NVIDIA GeForce RTX 4090, Compute Capability 8.9 (Driver: 13.3.0; Runtime: 12.9.0; Toolkit: 12.5.0; DNN: 9.24.0)
+I0000 00:00:1796556381.596165    7928 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796556382.500647    7928 cuda_dnn.cc:461] Loaded cuDNN version 92400
+I0000 00:00:1796556382.556466    7928 dot_merger.cc:481] Merging Dots in computation: a_inference_one_step_on_data_13626__.181
+I0000 00:00:1796556387.656397    7928 device_compiler.h:208] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+210/210 - 17s - 83ms/step - accuracy: 0.7542 - loss: 0.6174 - val_accuracy: 0.8590 - val_loss: 0.4083 - learning_rate: 1.0000e-04
+Epoch 2/25
+210/210 - 7s - 32ms/step - accuracy: 0.8653 - loss: 0.3638 - val_accuracy: 0.9194 - val_loss: 0.2540 - learning_rate: 1.0000e-04
+Epoch 3/25
+210/210 - 6s - 29ms/step - accuracy: 0.8885 - loss: 0.3026 - val_accuracy: 0.8889 - val_loss: 0.3164 - learning_rate: 1.0000e-04
+Epoch 4/25
+210/210 - 6s - 29ms/step - accuracy: 0.9027 - loss: 0.2582 - val_accuracy: 0.9083 - val_loss: 0.3214 - learning_rate: 1.0000e-04
+Epoch 5/25
+210/210 - 6s - 29ms/step - accuracy: 0.9243 - loss: 0.2101 - val_accuracy: 0.9194 - val_loss: 0.3035 - learning_rate: 5.0000e-05
+Epoch 6/25
+210/210 - 6s - 29ms/step - accuracy: 0.9277 - loss: 0.1955 - val_accuracy: 0.9153 - val_loss: 0.3014 - learning_rate: 5.0000e-05
+Epoch 7/25
+210/210 - 7s - 31ms/step - accuracy: 0.9385 - loss: 0.1628 - val_accuracy: 0.9438 - val_loss: 0.1961 - learning_rate: 2.5000e-05
+Epoch 8/25
+210/210 - 6s - 29ms/step - accuracy: 0.9396 - loss: 0.1622 - val_accuracy: 0.9285 - val_loss: 0.2345 - learning_rate: 2.5000e-05
+Epoch 9/25
+210/210 - 6s - 29ms/step - accuracy: 0.9452 - loss: 0.1461 - val_accuracy: 0.9319 - val_loss: 0.2874 - learning_rate: 2.5000e-05
+Epoch 10/25
+210/210 - 7s - 31ms/step - accuracy: 0.9506 - loss: 0.1298 - val_accuracy: 0.9465 - val_loss: 0.1997 - learning_rate: 1.2500e-05
+Epoch 11/25
+210/210 - 7s - 31ms/step - accuracy: 0.9534 - loss: 0.1255 - val_accuracy: 0.9486 - val_loss: 0.2277 - learning_rate: 1.2500e-05
+Epoch 12/25
+210/210 - 7s - 31ms/step - accuracy: 0.9485 - loss: 0.1323 - val_accuracy: 0.9528 - val_loss: 0.2045 - learning_rate: 1.2500e-05
+Epoch 13/25
+210/210 - 6s - 29ms/step - accuracy: 0.9560 - loss: 0.1215 - val_accuracy: 0.9493 - val_loss: 0.2270 - learning_rate: 1.2500e-05
+Epoch 14/25
+210/210 - 6s - 29ms/step - accuracy: 0.9571 - loss: 0.1206 - val_accuracy: 0.9444 - val_loss: 0.2469 - learning_rate: 1.2500e-05
+Epoch 15/25
+210/210 - 6s - 29ms/step - accuracy: 0.9564 - loss: 0.1166 - val_accuracy: 0.9465 - val_loss: 0.2351 - learning_rate: 6.2500e-06
+Epoch 16/25
+210/210 - 6s - 29ms/step - accuracy: 0.9601 - loss: 0.1069 - val_accuracy: 0.9431 - val_loss: 0.2340 - learning_rate: 6.2500e-06
+Epoch 17/25
+210/210 - 6s - 29ms/step - accuracy: 0.9582 - loss: 0.0979 - val_accuracy: 0.9451 - val_loss: 0.2538 - learning_rate: 3.1250e-06
+[TEST] acc=0.9389 macroF1=0.9399 balAcc=0.9407 kappa=0.9175 preds={'glioma': 440, 'meningioma': 328, 'pituitary': 420, 'notumor': 253}
+[EXTERNAL] acc=0.9585 macroF1=0.8350 balAcc=0.9797 kappa=0.7602 preds={'glioma': 449, 'meningioma': 41, 'pituitary': 9, 'notumor': 7}
+saved results_centralized/resnet50_keras.json

@@ -1,0 +1,22 @@
+External images: 506
+Class counts: {'glioma': 469, 'meningioma': 26, 'pituitary': 4, 'notumor': 7}
+
+===== ckpt_v2_dp_eps4.5/round_012.weights.h5 =====
+n=506  accuracy=75.10%  balAcc=38.85%  macroF1=0.231  kappa=0.069
+              precision    recall  f1-score   support
+
+      glioma      0.945     0.804     0.869       469
+  meningioma      0.000     0.000     0.000        26
+   pituitary      0.028     0.750     0.055         4
+     notumor      0.000     0.000     0.000         7
+
+    accuracy                          0.751       506
+   macro avg      0.243     0.388     0.231       506
+weighted avg      0.876     0.751     0.806       506
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[377   1  91   0]
+ [ 16   0  10   0]
+ [  1   0   3   0]
+ [  5   0   2   0]]

@@ -1,0 +1,132 @@
+##### ch5_perclass/dp_eps4.5.txt
+Loading ckpt_v2_dp_eps4.5/round_012.weights.h5 ...
+
+n=1441  accuracy=49.27%  macroF1=0.381  kappa=0.284
+
+              precision    recall  f1-score   support
+
+      glioma      0.420     0.836     0.559       452
+  meningioma      0.435     0.028     0.052       360
+   pituitary      0.603     0.761     0.673       377
+     notumor      0.833     0.139     0.238       252
+
+    accuracy                          0.493      1441
+   macro avg      0.573     0.441     0.381      1441
+weighted avg      0.544     0.493     0.406      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[378   6  67   1]
+ [252  10  93   5]
+ [ 87   2 287   1]
+ [183   5  29  35]]
+##### ch5_perclass/dp_eps8.txt
+Loading ckpt_v2_dp_eps8/round_012.weights.h5 ...
+
+n=1441  accuracy=59.47%  macroF1=0.587  kappa=0.454
+
+              precision    recall  f1-score   support
+
+      glioma      0.710     0.498     0.585       452
+  meningioma      0.428     0.239     0.307       360
+   pituitary      0.512     0.934     0.661       377
+     notumor      0.826     0.770     0.797       252
+
+    accuracy                          0.595      1441
+   macro avg      0.619     0.610     0.587      1441
+weighted avg      0.608     0.595     0.572      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[225  91 121  15]
+ [ 65  86 188  21]
+ [  9  11 352   5]
+ [ 18  13  27 194]]
+##### ch5_perclass/frozen_mb8.txt
+Loading ckpt_v2f_dp_eps4.5/round_012.weights.h5 ...
+
+n=1441  accuracy=31.02%  macroF1=0.188  kappa=0.007
+
+              precision    recall  f1-score   support
+
+      glioma      0.308     0.861     0.454       452
+  meningioma      0.278     0.069     0.111       360
+   pituitary      0.290     0.053     0.090       377
+     notumor      0.619     0.052     0.095       252
+
+    accuracy                          0.310      1441
+   macro avg      0.374     0.259     0.188      1441
+weighted avg      0.350     0.310     0.210      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[389  32  27   4]
+ [319  25  12   4]
+ [330  27  20   0]
+ [223   6  10  13]]
+##### ch5_perclass/frozen_pe.txt
+Loading ckpt_v2pe_pe_mb1/round_012.weights.h5 ...
+
+n=1441  accuracy=51.42%  macroF1=0.458  kappa=0.328
+
+              precision    recall  f1-score   support
+
+      glioma      0.505     0.732     0.597       452
+  meningioma      0.381     0.044     0.080       360
+   pituitary      0.462     0.743     0.570       377
+     notumor      0.832     0.452     0.586       252
+
+    accuracy                          0.514      1441
+   macro avg      0.545     0.493     0.458      1441
+weighted avg      0.520     0.514     0.459      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[331   5 102  14]
+ [175  16 161   8]
+ [ 87   9 280   1]
+ [ 63  12  63 114]]
+##### ch5_perclass/nodp_b64.txt
+Loading ckpt_v2_nodp_b64/round_020.weights.h5 ...
+
+n=1441  accuracy=94.31%  macroF1=0.943  kappa=0.923
+
+              precision    recall  f1-score   support
+
+      glioma      0.963     0.978     0.970       452
+  meningioma      0.965     0.831     0.893       360
+   pituitary      0.882     0.992     0.934       377
+     notumor      0.984     0.968     0.976       252
+
+    accuracy                          0.943      1441
+   macro avg      0.948     0.942     0.943      1441
+weighted avg      0.946     0.943     0.942      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[442   7   1   2]
+ [ 15 299  45   1]
+ [  0   2 374   1]
+ [  2   2   4 244]]
+##### ch5_perclass/nodp_matched.txt
+Loading ckpt_v2_nodp/round_012.weights.h5 ...
+
+n=1441  accuracy=87.93%  macroF1=0.881  kappa=0.837
+
+              precision    recall  f1-score   support
+
+      glioma      0.953     0.907     0.930       452
+  meningioma      0.880     0.675     0.764       360
+   pituitary      0.763     0.992     0.863       377
+     notumor      0.980     0.952     0.966       252
+
+    accuracy                          0.879      1441
+   macro avg      0.894     0.882     0.881      1441
+weighted avg      0.890     0.879     0.877      1441
+
+Confusion matrix (rows=true, cols=pred):
+['glioma', 'meningioma', 'pituitary', 'notumor']
+[[410  27  14   1]
+ [ 19 243  95   3]
+ [  1   1 374   1]
+ [  0   5   7 240]]
